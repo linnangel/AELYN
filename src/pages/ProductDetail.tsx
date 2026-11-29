@@ -31,14 +31,14 @@ export default function ProductDetail() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <h2 className="text-2xl font-bold mb-4">Product not found</h2>
-        <Link to="/catalog" className="text-[#E92426] hover:underline">Back to Catalog</Link>
+        <Link to="/catalog" className="text-[#E92426] underline underline-offset-2 hover:text-[#B81D1E]">Back to Catalog</Link>
       </div>
     )
   }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Link to="/catalog" className="inline-flex items-center text-gray-500 hover:text-gray-900 mb-8 transition">
+      <Link to="/catalog" className="inline-flex items-center text-[#E92426] font-semibold underline underline-offset-2 hover:text-[#B81D1E] mb-8 transition-colors">
         <ArrowLeft className="h-5 w-5 mr-2" />
         Back to Catalog
       </Link>

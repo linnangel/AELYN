@@ -10,11 +10,17 @@ export default function Login() {
   const [error, setError] = useState("");
   const login = useStore((state) => state.login);
   const MIN_PASSWORD_LENGTH = 4;
+  const MAX_PASSWORD_LENGTH = 8;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+    if (
+      password.length < MIN_PASSWORD_LENGTH ||
+      password.length > MAX_PASSWORD_LENGTH
+    ) {
+      setError(
+        `Password must be ${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} characters.`,
+      );
       return;
     }
     if (username === "user" && password === "1234") {
@@ -90,6 +96,7 @@ export default function Login() {
                   type={showPassword ? "text" : "password"}
                   required
                   minLength={MIN_PASSWORD_LENGTH}
+                  maxLength={MAX_PASSWORD_LENGTH}
                   aria-describedby="password-hint"
                   value={password}
                   onChange={(e) => {
@@ -112,7 +119,7 @@ export default function Login() {
                 </button>
               </div>
               <p id="password-hint" className="mt-1.5 text-xs text-gray-500">
-                Minimum {MIN_PASSWORD_LENGTH} characters.
+                {MIN_PASSWORD_LENGTH}–{MAX_PASSWORD_LENGTH} characters.
               </p>
             </div>
 
