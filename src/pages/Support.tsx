@@ -170,7 +170,7 @@ export default function Support() {
         </h1>
         <Link
           to="/"
-          className="inline-block mt-6 text-[#E92426] hover:underline"
+          className="inline-block mt-6 text-[#E92426] underline underline-offset-2 hover:text-[#B81D1E]"
         >
           Return Home
         </Link>
@@ -213,7 +213,7 @@ export default function Support() {
 
       <Link
         to="/"
-        className="inline-block mt-10 text-sm font-semibold text-gray-900 hover:text-[#E92426]"
+        className="inline-block mt-10 text-sm font-semibold text-[#E92426] underline underline-offset-2 hover:text-[#B81D1E] transition-colors"
       >
         Back to Home
       </Link>
