@@ -7,6 +7,12 @@ export type Product = {
   price: number;
   image: string;
   category: string;
+  type: string;
+  size: string;
+  weight: string;
+  material: string;
+  description: string;
+  features: string[];
 };
 
 export type CartItem = {
@@ -38,6 +44,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "DIMOO Find Me Figure",
     price: 14.99,
     category: "Dimoo",
+    type: "Figure",
+    size: "±9 cm",
+    weight: "±120 g",
+    material: "PVC & ABS",
+    description:
+      "DIMOO in a playful \"find me\" pose, a collectible figure for display on a desk or shelf.",
+    features: ["Display figure", "Hand-painted details", "Comes in original box"],
     image:
       "https://prod-global-biz.popmart.com/globalAdmin/1789807239946_2c6ccbfa751175fd7f1d48907bf7f96a.jpg?x-oss-process=image/resize,w_600/quality,q_70/format,avif",
   },
@@ -46,6 +59,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Dimoo Weaving Wonders Series - Ceramic Cup",
     price: 16.99,
     category: "Dimoo",
+    type: "Drinkware",
+    size: "±10 cm tall · 350 ml",
+    weight: "±380 g",
+    material: "Ceramic",
+    description:
+      "Ceramic cup from the DIMOO Weaving Wonders series, for daily drinks and as a desk accessory.",
+    features: ["Everyday drinkware", "Hand wash recommended", "Not microwave safe"],
     image:
       "https://prod-america-res.popmart.com/default/20240926_150638_129248____dimoo-weaving-wonders-series-ceramic-cup-accessories-pop-mart-us-scene-1_____1200x1200.jpg?x-oss-process=image/resize,w_600/quality,q_70/format,avif",
   },
@@ -54,6 +74,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Dimoo Earth Day",
     price: 15.99,
     category: "Dimoo",
+    type: "Figure",
+    size: "±8 cm",
+    weight: "±100 g",
+    material: "PVC & ABS",
+    description:
+      "Earth Day edition DIMOO figure with a nature-inspired design.",
+    features: ["Display figure", "Limited seasonal design", "Comes in original box"],
     image:
       "https://prod-america-res.popmart.com/default/20250408_151309_121915____2_-dimoo-earth-day-figure_figurine_details_popmart-us_____1200x1200.jpg?x-oss-process=image/resize,w_600/quality,q_70/format,avif",
   },
@@ -62,6 +89,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Dimoo World x Honor of Kings",
     price: 18.99,
     category: "Dimoo",
+    type: "Limited Figure",
+    size: "±10 cm",
+    weight: "±130 g",
+    material: "PVC & ABS",
+    description:
+      "DIMOO World x Honor of Kings 10th Anniversary limited edition figure.",
+    features: ["Limited edition", "Collaboration series", "Comes in original box"],
     image:
       "https://prod-america-res.popmart.com/default/20250901_165708_458664____3_dimoo-world-honor-of-kings-10th-anniversary-limited-figurine_figurine_details_pop-mart-us_____1200x1200.jpg?x-oss-process=image/resize,w_600/quality,q_70/format,avif",
   },
@@ -71,6 +105,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Angry Molly",
     price: 16.99,
     category: "Molly",
+    type: "Figure",
+    size: "±9 cm",
+    weight: "±110 g",
+    material: "PVC & ABS",
+    description:
+      "Angry Molly figure with her signature pout, a favorite for display.",
+    features: ["Display figure", "Hand-painted details", "Comes in original box"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=384%2Cquality=85%2Cformat=webp/https://prod-eurasian-res.popmart.com/default/20260224_141040_794721____1_____1200x1200.jpg",
   },
@@ -79,6 +120,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Baby Molly Buggy Roam Series",
     price: 19.99,
     category: "Molly",
+    type: "Blind Box Figure",
+    size: "±7 cm",
+    weight: "±90 g",
+    material: "PVC & ABS",
+    description:
+      "Baby Molly Buggy Roam series. Each box contains one random figure.",
+    features: ["Blind box (random design)", "Collectible series", "Comes in original box"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=384%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/kI9FnBDmrS9LoDXs-1781530549-1_1.jpg",
   },
@@ -87,6 +135,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Mega Space Molly",
     price: 22.99,
     category: "Molly",
+    type: "Large Figure",
+    size: "±28 cm",
+    weight: "±450 g",
+    material: "PVC & ABS",
+    description:
+      "Large Space Molly collectible with a statement look for shelf display.",
+    features: ["Oversized display piece", "Space theme", "Comes in original box"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=384%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/CUkmYLNi6o21DiCq-1781011979-1.jpg",
   },
@@ -96,6 +151,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Hirono Sand Islet Scented Candle",
     price: 15.99,
     category: "Hirono",
+    type: "Home Fragrance",
+    size: "±8 cm",
+    weight: "±150 g",
+    material: "Soy wax blend, glass jar",
+    description:
+      "Hirono Sand Islet scented candle for relaxing at home or as a gift.",
+    features: ["Burn time ±30 hours", "Gift ready", "Trim wick before lighting"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=640%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/rb2YnSqO02Dum0VT-1789039634-2026_7_15%E5%B0%8F%E9%87%8E_0052_%E6%8B%B7%E8%B4%9D_1_copy.jpg",
   },
@@ -104,6 +166,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Hirono Dino Plush Pendant",
     price: 17.99,
     category: "Hirono",
+    type: "Plush Pendant",
+    size: "±12 cm",
+    weight: "±60 g",
+    material: "Polyester plush",
+    description:
+      "Hirono Dino plush pendant that clips onto bags, keys or pouches.",
+    features: ["Bag charm", "Soft plush", "Metal clip included"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=640%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/wpiZB4IuT8HyM4Hv-1789569655-1.jpg",
   },
@@ -112,6 +181,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Hirono x The Hundreds Pendant",
     price: 14.99,
     category: "Hirono",
+    type: "Pendant",
+    size: "±10 cm",
+    weight: "±70 g",
+    material: "Vinyl & metal clip",
+    description:
+      "Hirono x The Hundreds collaboration pendant for bags and keys.",
+    features: ["Bag charm", "Collaboration series", "Metal clip included"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=640%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/fV4OQKwJnSIqMHRo-1788448278-1.webp",
   },
@@ -120,6 +196,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Hirono Mist-Walker Series",
     price: 20.49,
     category: "Hirono",
+    type: "Blind Box Figure",
+    size: "±8 cm",
+    weight: "±90 g",
+    material: "PVC & ABS",
+    description:
+      "Hirono Mist-Walker series. Each box contains one random figure.",
+    features: ["Blind box (random design)", "Collectible series", "Comes in original box"],
     image:
       "https://prod-server-r2.popmart.com/cdn-cgi/image/width=640%2Cquality=85%2Cformat=webp/https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/PwIGM0I4SrHTbLns-1784803611-1.png",
   },
@@ -129,6 +212,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "PUCKY Tap Tap Babies Series",
     price: 14.99,
     category: "Pucky",
+    type: "Blind Box Pendant",
+    size: "±7 cm",
+    weight: "±40 g",
+    material: "Vinyl & metal clip",
+    description:
+      "PUCKY Tap Tap Babies pendant series. Each box contains one random pendant.",
+    features: ["Blind box (random design)", "Bag charm", "Metal clip included"],
     image:
       "https://prod-america-res.popmart.com/default/20260109_172715_972299____2_pucky-tap-tap-babies-series-pendant-blind-box_accessories_details_pop-mart-us_____1200x1200.jpg?x-oss-process=image/resize,w_600/quality,q_70/format,avif",
   },
@@ -138,6 +228,13 @@ export const DUMMY_PRODUCTS: Product[] = [
     name: "Sweet Bean Days of Sparkles Series",
     price: 14.99,
     category: "Sweet Bean",
+    type: "Blind Box Figure",
+    size: "±7 cm",
+    weight: "±50 g",
+    material: "PVC & ABS",
+    description:
+      "Sweet Bean Days of Sparkles series. Each box contains one random figure.",
+    features: ["Blind box (random design)", "Collectible series", "Comes in original box"],
     image:
       "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ-yUrBN9SaUkoX3A1BwYfN10WarUlazTItlcvnBMReG-1XiSXw1s0isRJkniMHLPx2BUsOk8DPis0Xk6ofwSuMkKDbEPoZBtJr-5c2b6lhyDFleonRss0s",
   },
@@ -256,7 +353,7 @@ export const useStore = create<Store>()(
       closeCart: () => set({ isCartOpen: false }),
     }),
     {
-      name: "AElYN-storage",
+      name: "popmart-storage",
       partialize: (state) => ({
         user: state.user,
         isLoggedIn: state.isLoggedIn,

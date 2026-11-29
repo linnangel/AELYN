@@ -36,7 +36,7 @@ export default function Footer() {
                   to="/support/privacy-policy"
                   className="hover:text-white transition"
                 >
-                  Privacy policy
+                  Privacy Policy
                 </Link>
               </li>
               <li>
@@ -52,7 +52,7 @@ export default function Footer() {
                   to="/support/shipping-policy"
                   className="hover:text-white transition"
                 >
-                  Shipping policy
+                  Shipping Policy
                 </Link>
               </li>
               <li>
@@ -60,7 +60,7 @@ export default function Footer() {
                   to="/support/refund-policy"
                   className="hover:text-white transition"
                 >
-                  Refund policy
+                  Refund Policy
                 </Link>
               </li>
             </ul>

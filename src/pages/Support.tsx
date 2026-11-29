@@ -1,49 +1,162 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import {
+  Mail,
+  Clock,
+  MessageCircle,
+  ShieldCheck,
+  Trash2,
+  Package,
+  Truck,
+  Bell,
+  MapPin,
+  CalendarClock,
+  Camera,
+  CreditCard,
+  RotateCcw,
+  FileCheck,
+  Scale,
+  Tag,
+  type LucideIcon,
+} from "lucide-react";
 
-const supportPages = {
+type Item = {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href?: string;
+};
+
+type SupportPage = {
+  title: string;
+  intro?: string;
+  items: Item[];
+};
+
+const supportPages: Record<string, SupportPage> = {
   contact: {
     title: "Contact",
-    paragraphs: [
-      "Our customer care team is here to help with product questions, orders, and account support.",
-      "Email us at aelyn@gmail.com. We aim to reply within two business days, Monday through Friday.",
+    intro: "We're happy to help.",
+    items: [
+      {
+        icon: Mail,
+        label: "Email",
+        value: "aelyn@gmail.com",
+        href: "mailto:aelyn@gmail.com",
+      },
+      {
+        icon: Clock,
+        label: "Business Hours",
+        value: "Mon–Fri, 09:00–17:00",
+      },
+      {
+        icon: MessageCircle,
+        label: "Response Time",
+        value: "Within 2 business days",
+      },
     ],
   },
   "privacy-policy": {
-    title: "Privacy policy",
-    paragraphs: [
-      "We use the information you provide to manage your account, process orders, and respond to support requests.",
-      "Aelyn does not sell personal information. You may request access to or deletion of your account information by contacting our support team.",
+    title: "Privacy Policy",
+    items: [
+      {
+        icon: ShieldCheck,
+        label: "Data Use",
+        value: "Accounts, orders, and support only",
+      },
+      {
+        icon: Scale,
+        label: "Data Sharing",
+        value: "We never sell your personal data",
+      },
+      {
+        icon: Trash2,
+        label: "Your Data",
+        value: "Request access or deletion via email",
+        href: "mailto:aelyn@gmail.com",
+      },
     ],
   },
   "terms-of-service": {
     title: "Terms of Service",
-    paragraphs: [
-      "By using this website, you agree to provide accurate account and order information and to use the site lawfully.",
-      "Product availability, descriptions, and prices may change. Orders are subject to confirmation and availability.",
+    items: [
+      {
+        icon: FileCheck,
+        label: "Accuracy",
+        value: "Provide correct account and order info",
+      },
+      {
+        icon: Scale,
+        label: "Usage",
+        value: "Use the site lawfully",
+      },
+      {
+        icon: Tag,
+        label: "Changes",
+        value: "Prices and availability may change",
+      },
+      {
+        icon: Package,
+        label: "Orders",
+        value: "Subject to confirmation and stock",
+      },
     ],
   },
   "shipping-policy": {
-    title: "Shipping policy",
-    paragraphs: [
-      "Orders are prepared within two to four business days. Delivery estimates are shown for planning and may vary by destination.",
-      "You will receive an update when your order is on its way. Please check that your shipping address is complete before placing an order.",
+    title: "Shipping Policy",
+    items: [
+      {
+        icon: Package,
+        label: "Processing",
+        value: "2–4 business days",
+      },
+      {
+        icon: Truck,
+        label: "Delivery",
+        value: "Estimates vary by destination",
+      },
+      {
+        icon: Bell,
+        label: "Updates",
+        value: "Notified when your order ships",
+      },
+      {
+        icon: MapPin,
+        label: "Address",
+        value: "Double-check before ordering",
+      },
     ],
   },
   "refund-policy": {
-    title: "Refund policy",
-    paragraphs: [
-      "If an item arrives damaged or incorrect, contact us within seven days of delivery and include your order number and photos of the issue.",
-      "Approved refunds are returned to the original payment method. Change-of-mind returns are reviewed by our support team before approval.",
+    title: "Refund Policy",
+    items: [
+      {
+        icon: CalendarClock,
+        label: "Claim Window",
+        value: "Within 7 days of delivery",
+      },
+      {
+        icon: Camera,
+        label: "Required",
+        value: "Order number and photos",
+      },
+      {
+        icon: CreditCard,
+        label: "Refund Method",
+        value: "Original payment method",
+      },
+      {
+        icon: RotateCcw,
+        label: "Change of Mind",
+        value: "Reviewed case by case",
+      },
     ],
   },
-} as const;
+};
 
 export default function Support() {
   const { slug } = useParams<{ slug: string }>();
-  const page = slug
-    ? supportPages[slug as keyof typeof supportPages]
-    : undefined;
+  const page = slug ? supportPages[slug] : undefined;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -53,13 +166,13 @@ export default function Support() {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         <h1 className="text-3xl font-bold text-gray-900">
-          Support page not found
+          Support Page Not Found
         </h1>
         <Link
           to="/"
           className="inline-block mt-6 text-[#E92426] hover:underline"
         >
-          Return home
+          Return Home
         </Link>
       </div>
     );
@@ -71,16 +184,38 @@ export default function Support() {
         Aelyn Support
       </p>
       <h1 className="mt-3 text-4xl font-bold text-gray-900">{page.title}</h1>
-      <div className="mt-8 space-y-5 text-base leading-7 text-gray-600">
-        {page.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+      {page.intro && <p className="mt-3 text-gray-500">{page.intro}</p>}
+
+      <ul className="mt-8 divide-y divide-gray-100 border border-gray-100 rounded-2xl overflow-hidden">
+        {page.items.map(({ icon: Icon, label, value, href }) => (
+          <li key={label} className="flex items-center gap-4 p-4 sm:p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-[#E92426]">
+              <Icon className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                {label}
+              </p>
+              {href ? (
+                <a
+                  href={href}
+                  className="text-base font-medium text-gray-900 hover:text-[#E92426] break-words"
+                >
+                  {value}
+                </a>
+              ) : (
+                <p className="text-base font-medium text-gray-900">{value}</p>
+              )}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
+
       <Link
         to="/"
         className="inline-block mt-10 text-sm font-semibold text-gray-900 hover:text-[#E92426]"
       >
-        Back to home
+        Back to Home
       </Link>
     </article>
   );

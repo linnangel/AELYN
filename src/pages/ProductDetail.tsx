@@ -1,5 +1,5 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Heart } from 'lucide-react'
+import { ArrowLeft, Check, Heart } from 'lucide-react'
 import { DUMMY_PRODUCTS, useStore } from '../store'
 
 export default function ProductDetail() {
@@ -58,9 +58,37 @@ export default function ProductDetail() {
 
           <div className="space-y-6">
             <p className="text-gray-600 text-lg leading-relaxed">
-              Experience the magic of {product.category} with this exclusive {product.name} figure.
-              Meticulously crafted with premium materials, this collectible brings your favorite character to life.
+              {product.description}
             </p>
+
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm border border-gray-200 rounded-2xl p-5">
+              <div>
+                <dt className="text-gray-400 uppercase tracking-wider text-xs mb-0.5">Type</dt>
+                <dd className="font-semibold text-gray-900">{product.type}</dd>
+              </div>
+              <div>
+                <dt className="text-gray-400 uppercase tracking-wider text-xs mb-0.5">Size</dt>
+                <dd className="font-semibold text-gray-900">{product.size}</dd>
+              </div>
+              <div>
+                <dt className="text-gray-400 uppercase tracking-wider text-xs mb-0.5">Weight</dt>
+                <dd className="font-semibold text-gray-900">{product.weight}</dd>
+              </div>
+              <div>
+                <dt className="text-gray-400 uppercase tracking-wider text-xs mb-0.5">Material</dt>
+                <dd className="font-semibold text-gray-900">{product.material}</dd>
+              </div>
+            </dl>
+
+            <ul className="space-y-2 text-gray-600">
+              {product.features.map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-[#E92426] shrink-0" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+
             <div className="border-t border-gray-200 pt-6 flex gap-4">
               <button
                 onClick={handleAddToCart}

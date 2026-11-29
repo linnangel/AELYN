@@ -124,6 +124,7 @@ export default function Home() {
                     />
                   </div>
                   <p className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider mb-0.5 sm:mb-1">{product.category}</p>
+                  <p className="text-[10px] sm:text-xs text-gray-500 mb-1 sm:mb-1.5">{product.type} · {product.size}</p>
                   <h3 className="text-xs sm:text-base font-bold text-gray-900 leading-snug line-clamp-2 min-h-[2.25rem] sm:min-h-[2.75rem] flex items-start mb-2 sm:mb-3">
                     {product.name}
                   </h3>
@@ -227,6 +228,7 @@ export default function Home() {
                     </button>
                   </div>
                   <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-0.5">{product.category}</p>
+                  <p className="text-[10px] text-gray-500 mb-1">{product.type} · {product.size}</p>
                   <h3 className="text-xs sm:text-sm font-bold text-gray-900 leading-snug line-clamp-2 min-h-[2rem] sm:min-h-[2.25rem] flex items-start mb-2">{product.name}</h3>
                 </div>
 

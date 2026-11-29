@@ -9,9 +9,14 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const login = useStore((state) => state.login);
+  const MIN_PASSWORD_LENGTH = 4;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+      return;
+    }
     if (username === "user" && password === "1234") {
       login(username);
     } else {
@@ -84,6 +89,8 @@ export default function Login() {
                 <input
                   type={showPassword ? "text" : "password"}
                   required
+                  minLength={MIN_PASSWORD_LENGTH}
+                  aria-describedby="password-hint"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
@@ -104,6 +111,9 @@ export default function Login() {
                   )}
                 </button>
               </div>
+              <p id="password-hint" className="mt-1.5 text-xs text-gray-500">
+                Minimum {MIN_PASSWORD_LENGTH} characters.
+              </p>
             </div>
 
             {error && (
@@ -120,11 +130,11 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-gray-400">
+          <p className="mt-8 text-center text-sm text-gray-500">
             Continue as{" "}
             <Link
               to="/"
-              className="text-black font-medium hover:text-[#E92426] transition-colors"
+              className="text-[#E92426] font-semibold underline underline-offset-2 hover:text-[#B81D1E] transition-colors"
             >
               Guest
             </Link>
